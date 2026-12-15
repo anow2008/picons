@@ -1,0 +1,7 @@
+#NAME MY IPTV
+#SERVICE 4097:0:1:0:0:0:0:0:0:0:http%3a//line.tvdsz.cc%3a80/play/live.php?mac=A0%3aBB%3a3E%3a7F%3aCD%3aD7&stream=894995&extension=ts:BEIN SPORTS 1 HD 
+#DESCRIPTION BEIN SPORTS 1 HD 
+#SERVICE 4097:0:1:0:0:0:0:0:0:0:http%3a//line.tvdsz.cc%3a80/play/live.php?mac=A0%3aBB%3a3E%3a7F%3aCD%3aD7&stream=894996&extension=ts:BEIN SPORTS 2 HD 
+#DESCRIPTION BEIN SPORTS 2 HD 
+#SERVICE 4097:0:1:0:0:0:0:0:0:0:http%3a//line.tvdsz.cc%3a80/play/live.php?mac=A0%3aBB%3a3E%3a7F%3aCD%3aD7&stream=894997&extension=ts:BEIN SPORTS 3 HD
+#DESCRIPTION BEIN SPORTS 3 HD
