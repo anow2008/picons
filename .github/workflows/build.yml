@@ -22,8 +22,8 @@ jobs:
         run: |
           chmod +x 1-build-servicelist.sh 2-build-picons.sh
 
-          # عرض محتويات مجلد الإدخال للتأكد من وجود lamedb والباقات
-          ls -la build-input/
+          # عرض محتويات مجلد الإدخال وملفات enigma2 للتأكد من وجودها
+          ls -la build-input/ build-input/enigma2/ || true
 
           # بناء القائمة والبيكونات بالاسم (UTF8SNP)
           ./1-build-servicelist.sh utf8snp --name=mybox
@@ -34,8 +34,54 @@ jobs:
           # تحويل أي روابط رمزية إلى ملفات صور حقيقية لتتوافق مع الويندوز
           find build-output -type l -exec sh -c 'target="$(readlink "$1")"; rm "$1"; cp "$target" "$1"' _ {} \;
 
-          # عرض الملفات الناتجة للتأكد من عدم فراغها
-          ls -lh build-output/binaries-*/ || true
+          # عرض الملفات الناتجة داخل build-output قبل النشر
+          find build-output -maxdepth 3 -ls || true
+
+      - name: Release Picons
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: "Picons 220x132 Light Transparent"
+          files: build-output/binaries-*/*.tar.*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}name: Build Light Transparent Picons
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4.2.2
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git binutils pngquant imagemagick librsvg2-bin jq xz-utils
+
+      - name: Build servicelist and picons
+        run: |
+          chmod +x 1-build-servicelist.sh 2-build-picons.sh
+
+          # عرض محتويات مجلد الإدخال وملفات enigma2 للتأكد من وجودها
+          ls -la build-input/ build-input/enigma2/ || true
+
+          # بناء القائمة والبيكونات بالاسم (UTF8SNP)
+          ./1-build-servicelist.sh utf8snp --name=mybox
+          cat /tmp/*.servicelist.log || true
+
+          ./2-build-picons.sh utf8snp --name=mybox
+
+          # تحويل أي روابط رمزية إلى ملفات صور حقيقية لتتوافق مع الويندوز
+          find build-output -type l -exec sh -c 'target="$(readlink "$1")"; rm "$1"; cp "$target" "$1"' _ {} \;
+
+          # عرض الملفات الناتجة داخل build-output قبل النشر
+          find build-output -maxdepth 3 -ls || true
 
       - name: Release Picons
         uses: softprops/action-gh-release@v3
