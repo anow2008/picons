@@ -22,9 +22,9 @@ jobs:
         run: |
           chmod +x 1-build-servicelist.sh 2-build-picons.sh
           
-          # بناء القائمة والبيكونات
-          ./1-build-servicelist.sh srp --name=mybox
-          ./2-build-picons.sh srp --name=mybox
+          # بناء القائمة والبيكونات بالاسم (UTF8SNP)
+          ./1-build-servicelist.sh utf8snp --name=mybox
+          ./2-build-picons.sh utf8snp --name=mybox
 
           # تحويل أي روابط رمزية إلى ملفات صور حقيقية لتتوافق مع الويندوز
           find build-output -type l -exec sh -c 'target="$(readlink "$1")"; rm "$1"; cp "$target" "$1"' _ {} \;
