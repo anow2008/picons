@@ -22,15 +22,15 @@ jobs:
         run: |
           chmod +x 1-build-servicelist.sh 2-build-picons.sh
 
-          ls -la build-input/ build-input/enigma2/ || true
-
           ./1-build-servicelist.sh utf8snp --name=mybox
           cat /tmp/*.servicelist.log || true
 
           ./2-build-picons.sh utf8snp --name=mybox
 
-          find build-output -type l -exec sh -c 'target="$(readlink "$1")"; rm "$1"; cp "$target" "$1"' _ {} \;
+          echo "=== عدد ملفات PNG الناتجة ==="
+          find build-output -name "*.png" | wc -l || true
 
+          echo "=== محتويات build-output ==="
           find build-output -maxdepth 3 -ls || true
 
       - name: Release Picons
